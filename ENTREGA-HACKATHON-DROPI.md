@@ -8,12 +8,12 @@ Todos los textos debajo están calibrados contra la **Rúbrica Oficial (Numeral 
 
 ### Título (máx. 80 caracteres)
 ```text
-Pre-Vuelo Logístico COD: Auditoría de Entregabilidad y Bodega Dual con Dropi MCP
+Llega: auditoría de entregabilidad COD antes de pautar con Dropi MCP
 ```
 
 ### Descripción (máx. 2.500 caracteres)
 ```text
-Pre-Vuelo Logístico COD es un asistente de IA conectado al MCP oficial de Dropi + un Artifact interactivo que audita la entregabilidad real de un producto en Ecuador ANTES de gastar el primer dólar en pauta publicitaria.
+Llega es un asistente de IA conectado al MCP oficial de Dropi + un Artifact interactivo que audita la entregabilidad real de un producto en Ecuador ANTES de gastar el primer dólar en pauta publicitaria. El flujo que ejecuta se llama Pre-Vuelo Logístico COD.
 
 ¿Qué falencia resuelve?
 La mayoría de dropshippers (especialmente al arrancar o lanzar un producto nuevo) eligen un artículo mirando solo su margen teórico y lanzan pauta abierta nacional con un solo proveedor. Eso dispara devoluciones evitables por tres causas: (1) tráfico hacia zonas periféricas/amazónicas donde faltan transportadoras o el flete COD se encarece hasta +92% y el tránsito largo provoca rechazo en puerta; (2) elegir una transportadora subóptima por ruta; y (3) depender de un único proveedor expuesto a quiebres de stock o envíos interregionales lentos.
@@ -46,7 +46,7 @@ Como dropshipper en Ecuador arrancando sin historial de órdenes, el mayor riesg
 
 ### Pregunta 3 — Innovación y creatividad (20%)
 ```text
-La mayoría de soluciones en e-commerce reaccionan tarde (cuando la devolución o novedad ya ocurrió). Pre-Vuelo Logístico COD innova aplicando ingeniería logística preventiva ANTES del primer clic en pauta:
+La mayoría de soluciones en e-commerce reaccionan tarde (cuando la devolución o novedad ya ocurrió). Llega innova aplicando su Pre-Vuelo Logístico COD como ingeniería logística preventiva ANTES del primer clic en pauta:
 1. Convierte el MCP de Dropi en un radar de "Bodega Dual" que descubre automáticamente proveedores del mismo producto en Costa (Guayaquil) y Sierra (Quito) para reducir días de tránsito y evitar el rechazo en puerta.
 2. Cruza en vivo cotizaciones `cash_on_delivery=true` vs `false` para definir matemáticamente en qué ciudades pautar COD, qué transportadora fijar y dónde ofrecer incentivo de Prepago.
 3. Funciona desde el día cero (incluso con 0 órdenes), sin perfilar compradores ni crear bases paralelas.

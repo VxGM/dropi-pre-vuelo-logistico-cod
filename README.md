@@ -1,8 +1,8 @@
-# Pre-Vuelo Logístico COD
+# Llega
 
 **Auditoría de entregabilidad y Bodega Dual para dropshippers de Dropi Ecuador, antes de gastar el primer dólar en pauta.**
 
-Solución para la **Hackatón MCP Dropi 2026** (Ecuador). Conecta un asistente de IA al MCP oficial de Dropi (`https://mcp.dropi.co/mcp`) y entrega un Artifact interactivo que responde una sola pregunta: *¿este producto, desde estas bodegas, hacia estas ciudades, realmente se va a entregar?*
+**Llega** es el producto; el flujo que ejecuta se llama **Pre-Vuelo Logístico COD**. Solución para la **Hackatón MCP Dropi 2026** (Ecuador): se conecta al MCP oficial de Dropi (`https://mcp.dropi.co/mcp`) y entrega un Artifact interactivo que responde una sola pregunta: *¿este producto, desde estas bodegas, hacia estas ciudades, realmente se va a entregar?*
 
 ---
 
