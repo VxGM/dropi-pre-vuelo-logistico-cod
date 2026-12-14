@@ -3,171 +3,431 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pre-Vuelo Logístico COD · Dropi Ecuador MCP</title>
+<title>Pre-Vuelo Logístico COD · Dropi Ecuador</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --paper: #f5f1e8;
-    --vellum: #fffdf8;
-    --rule: #d5cec0;
-    --ink: #141619;
-    --ink-2: #3d434b;
-    --ink-muted: #5c636d;
-    --vermilion: #c9410c;
-    --emerald: #0e6245;
-    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-    --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-    --font-mono: "IBM Plex Mono", Consolas, monospace;
+    --ink: #1a1e26;
+    --ink-2: #3a414d;
+    --muted: #636b78;
+    --bg: #f6f6f4;
+    --surface: #ffffff;
+    --surface-2: #fafaf8;
+    --line: #e2e0da;
+    --line-strong: #c9c6bd;
+
+    --brand: #e65600;
+    --brand-deep: #b84300;
+    --brand-soft: #fdeee5;
+    --emerald: #0c7a3f;
+    --emerald-soft: #e9f5ee;
+
+    --font-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Archivo", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
+
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
   body {
     font-family: var(--font-body);
-    background-color: var(--paper);
-    background-image: radial-gradient(rgba(20, 22, 25, 0.065) 1px, transparent 1px);
-    background-size: 22px 22px;
+    background: var(--bg);
     color: var(--ink);
     line-height: 1.55;
-    min-height: 100vh;
-    padding: 48px 24px;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    border-top: 4px solid var(--brand);
   }
-  main { max-width: 900px; margin: 0 auto; }
-  .bar {
+
+  a { color: inherit; }
+
+  :focus-visible { outline: 2px solid var(--brand-deep); outline-offset: 2px; }
+
+  .topbar { background: var(--ink); color: #e8e6e1; }
+
+  .topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+    min-height: 56px;
     display: flex;
-    align-items: baseline;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--ink);
+    gap: 8px 24px;
   }
-  .brand {
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 800;
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14.5px;
     letter-spacing: -0.01em;
   }
-  .brand span { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--ink-muted); margin-left: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
-  .stamp {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--emerald);
-    border: 1px solid var(--emerald);
-    padding: 3px 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
+
+  .wordmark-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--brand);
+    display: grid;
+    place-items: center;
+    flex: none;
   }
+
+  .wordmark-sep {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #9aa1ad;
+  }
+
+  .topbar-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: #b9bfc9;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #00c30e;
+    flex: none;
+  }
+
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 44px 24px 56px;
+  }
+
+  /* Intro */
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
   h1 {
     font-family: var(--font-display);
-    font-size: clamp(38px, 6.4vw, 72px);
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
     font-weight: 800;
-    line-height: 0.98;
+    line-height: 1.02;
     letter-spacing: -0.03em;
-    margin: 52px 0 20px;
+    text-wrap: balance;
+    margin-bottom: 18px;
   }
-  h1 em { font-style: normal; color: var(--vermilion); }
+
+  h1 em { font-style: normal; color: var(--brand-deep); }
+
   .lede {
-    max-width: 56ch;
-    font-size: 17px;
+    font-size: 16px;
     color: var(--ink-2);
-    margin-bottom: 44px;
+    max-width: 54ch;
+    text-wrap: pretty;
   }
-  .links { display: grid; gap: 12px; }
-  a.card {
+
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+  }
+
+  .btn-primary { background: #c24a00; color: #fff; }
+  .btn-primary:hover { background: var(--brand-deep); }
+
+  .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--line-strong); }
+
+  .facts {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+
+  .facts-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    padding-bottom: 12px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .facts dl { display: grid; gap: 0; }
+
+  .facts dl div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+
+  .facts dl div:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .facts dt { color: var(--muted); }
+
+  .facts dd {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .facts .ok { color: var(--emerald); }
+
+  /* Contenido */
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 20px;
+    margin: 34px 0 14px;
+  }
+
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .section-head p { font-size: 12.5px; color: var(--muted); }
+
+  .links {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .link-row {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 16px;
-    padding: 18px 20px;
-    background: var(--vellum);
-    border: 1px solid var(--rule);
-    color: inherit;
+    padding: 18px 22px;
     text-decoration: none;
-    transition: border-color 160ms ease-out, transform 160ms ease-out;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 140ms var(--ease);
   }
-  a.card:hover, a.card:focus-visible { border-color: var(--ink); transform: translateX(4px); }
-  a.card:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; }
-  .card-title { font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
-  .card-note { font-size: 13.5px; color: var(--ink-muted); margin-top: 3px; }
-  .card-meta {
-    font-family: var(--font-mono);
-    font-size: 11px;
+
+  .link-row:last-child { border-bottom: 0; }
+  .link-row:hover { background: var(--surface-2); }
+
+  .link-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .link-note { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--vermilion);
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
     white-space: nowrap;
   }
-  footer {
-    margin-top: 44px;
-    padding-top: 14px;
-    border-top: 1px solid var(--rule);
+
+  .badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+
+  .link-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.7;
-    color: var(--ink-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--brand-deep);
+    white-space: nowrap;
   }
-  @media (prefers-reduced-motion: reduce) {
-    a.card { transition: none; }
-    a.card:hover, a.card:focus-visible { transform: none; }
+
+  .link-row:hover .link-go { color: var(--ink); }
+
+  footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 32px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
   }
+
+  footer strong { color: var(--ink-2); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .intro { grid-template-columns: 1fr; gap: 28px; }
+  }
+
   @media (max-width: 560px) {
-    a.card { grid-template-columns: 1fr; }
-    .card-meta { margin-top: 8px; }
+    .shell { padding: 28px 16px 40px; }
+    .topbar-inner { padding: 10px 16px; }
+    .wordmark { flex-wrap: wrap; row-gap: 2px; }
+    .wordmark-sep { flex-basis: 100%; margin-left: 36px; }
+    .link-row { grid-template-columns: 1fr; gap: 8px; }
+    footer { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
   }
 </style>
 </head>
 <body>
-<main>
-  <div class="bar">
-    <div class="brand">Pre-Vuelo Logístico COD<span>Dropi Ecuador · MCP oficial</span></div>
-    <div class="stamp">Datos reales del MCP</div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="wordmark">
+      <span class="wordmark-mark" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z" />
+          <path d="M3 8.5 12 14l9-5.5" />
+          <path d="M12 14v7" />
+        </svg>
+      </span>
+      Pre-Vuelo Logístico COD
+      <span class="wordmark-sep">Dropi Ecuador · MCP</span>
+    </div>
+    <span class="topbar-meta">
+      <span class="live-dot" aria-hidden="true"></span>
+      Hackatón MCP Dropi 2026
+    </span>
+  </div>
+</div>
+
+<main class="shell">
+
+  <div class="intro">
+    <div>
+      <p class="eyebrow">Auditoría de entregabilidad · Ecuador · USD</p>
+      <h1>Revisa si el pedido va a <em>llegar</em> antes de pautar.</h1>
+      <p class="lede">
+        Un asistente conectado al MCP oficial de Dropi cruza stock real, proveedores de respaldo,
+        cobertura por transportadora y fletes contra entrega frente a prepago en doce ciudades.
+        Responde qué zonas conviene pautar, desde qué bodega despachar y cuándo pedir pago anticipado.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="pre-vuelo-cod-ecuador.html">Abrir el artifact</a>
+        <a class="btn btn-ghost" href="video/pre-vuelo-cod-ecuador-60s.mp4">Ver el video · 57 s</a>
+      </div>
+    </div>
+
+    <aside class="facts" aria-label="Datos de la auditoría">
+      <p class="facts-title">Auditoría de referencia</p>
+      <dl>
+        <div><dt>Producto</dt><dd>BASTA · $25.00</dd></div>
+        <div><dt>Bodega dual</dt><dd>GYE + UIO</dd></div>
+        <div><dt>Stock combinado</dt><dd>596 uds</dd></div>
+        <div><dt>Ahorro en Sierra</dt><dd>-$2.86 / orden</dd></div>
+        <div><dt>Entregabilidad</dt><dd class="ok">84 / 100</dd></div>
+        <div><dt>Datos del MCP</dt><dd class="ok">14 dic 2026</dd></div>
+      </dl>
+    </aside>
   </div>
 
-  <h1>Audita la entregabilidad<br />antes de <em>pautar</em>.</h1>
-  <p class="lede">
-    Un asistente conectado al MCP oficial de Dropi Ecuador que cruza stock, proveedores respaldo,
-    cobertura por transportadora y fletes COD vs Prepago en 12 ciudades — antes de gastar el primer
-    dólar en publicidad. Hackatón MCP Dropi 2026.
-  </p>
-
-  <div class="links">
-    <a class="card" href="pre-vuelo-cod-ecuador.html">
-      <div>
-        <div class="card-title">Artifact interactivo</div>
-        <div class="card-note">Semáforo de pauta, matriz de 12 ciudades × 4 transportadoras, Bodega Dual y simulador de impacto.</div>
-      </div>
-      <div class="card-meta">Abrir →</div>
-    </a>
-    <a class="card" href="video/pre-vuelo-cod-ecuador-60s.mp4">
-      <div>
-        <div class="card-title">Video explicativo · 57 s</div>
-        <div class="card-note">1080p30, narración en español, sin música con derechos de autor.</div>
-      </div>
-      <div class="card-meta">Ver MP4 →</div>
-    </a>
-    <a class="card" href="prompt-pre-vuelo-cod.md">
-      <div>
-        <div class="card-title">Prompt maestro</div>
-        <div class="card-note">Reutilizable para cualquier producto y país de Dropi.</div>
-      </div>
-      <div class="card-meta">Leer →</div>
-    </a>
-    <a class="card" href="ENTREGA-HACKATHON-DROPI.md">
-      <div>
-        <div class="card-title">Paquete de entrega</div>
-        <div class="card-note">Descripción, cuestionario de 5 criterios y guion del video.</div>
-      </div>
-      <div class="card-meta">Leer →</div>
-    </a>
+  <div class="section-head">
+    <h2>Contenido del proyecto</h2>
+    <p>Todo abierto, sin instalar nada</p>
   </div>
+
+  <nav class="links" aria-label="Contenido del proyecto">
+    <a class="link-row" href="pre-vuelo-cod-ecuador.html">
+      <div>
+        <div class="link-title">Artifact interactivo <span class="badge">MCP real</span></div>
+        <div class="link-note">Semáforo de pauta, matriz de 12 ciudades por 4 transportadoras, bodega dual y simulador.</div>
+      </div>
+      <span class="link-go">Abrir →</span>
+    </a>
+    <a class="link-row" href="video/pre-vuelo-cod-ecuador-60s.mp4">
+      <div>
+        <div class="link-title">Video explicativo</div>
+        <div class="link-note">1080p a 30 fps, narración en español, sin música con derechos de autor.</div>
+      </div>
+      <span class="link-go">Ver MP4 →</span>
+    </a>
+    <a class="link-row" href="prompt-pre-vuelo-cod.md">
+      <div>
+        <div class="link-title">Prompt maestro</div>
+        <div class="link-note">Reutilizable para cualquier producto y país de Dropi.</div>
+      </div>
+      <span class="link-go">Leer →</span>
+    </a>
+    <a class="link-row" href="ENTREGA-HACKATHON-DROPI.md">
+      <div>
+        <div class="link-title">Paquete de entrega</div>
+        <div class="link-note">Descripción, cuestionario de cinco criterios y guion del video.</div>
+      </div>
+      <span class="link-go">Leer →</span>
+    </a>
+  </nav>
 
   <footer>
-    Hallazgo principal: BASTA Juego de Mesa · Bodega Dual Guayaquil + Quito · 596 uds combinadas · −$2.86 USD/orden en Sierra.<br />
-    Fletes y stock: 100% reales del MCP. Tasas de entrega: modeladas con benchmarks COD.
+    <p>
+      <strong>Datos reales.</strong> Catálogo, stock, cobertura de las cuatro transportadoras y tarifas COD y
+      prepago se consultaron en vivo en el MCP de Dropi Ecuador.
+    </p>
+    <p>
+      <strong>Modelo declarado.</strong> Las tasas de entrega (68% a 81%) usan benchmarks de la región, sin
+      datos personales de compradores ni órdenes de prueba.
+    </p>
   </footer>
+
 </main>
 </body>
 </html>
