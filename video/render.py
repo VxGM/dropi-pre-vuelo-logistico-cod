@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 B = os.path.join(HERE, "build")
 FPS = 30
 TL = json.load(open(os.path.join(B, "timeline.json"), encoding="utf-8"))
-OUT = os.path.join(HERE, "pre-vuelo-cod-ecuador-60s.mp4")
+OUT = os.path.join(HERE, "pre-vuelo-cod-ecuador-60s-final.mp4")
 
 
 def open_page(pw):

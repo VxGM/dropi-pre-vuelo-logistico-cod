@@ -60,24 +60,28 @@ Hoy lo descubro orden por orden, cuando ya pagué el flete. Llega lo detecta ant
 
 ### Pregunta 3 — Innovación y creatividad (20%)
 ```text
-Las herramientas del ecosistema optimizan la venta: producto, pauta, costo. Llega optimiza si el pedido se entrega. Tres diferencias:
+Lo que ya existe optimiza la venta: elegir producto, calcular margen, lanzar pauta. Llega optimiza la entrega: decide dónde pautar antes de gastar el primer dólar. Tres diferencias:
 
-1. Descubre la bodega dual: el MCP revela el mismo producto en dos regiones (117844 en Guayaquil, 91736 en Quito) y Llega lo vuelve regla de despacho. Nadie enruta por región antes de vender.
-2. Compara contra entrega y prepago por ciudad, y decide dónde fijar transportadora, dónde excluir y dónde pedir pago anticipado. El ahorro sale en dólares, no en opiniones.
-3. Sirve el día cero: no necesita historial, así que un dropshipper nuevo audita antes de gastar el primer dólar.
-
-Por eso se copia: cualquier usuario de Dropi lo corre en dos minutos con su cuenta y obtiene zonas rojas y ahorro por orden, sin integraciones.
+1. Bodega dual: el MCP revela el mismo producto en Guayaquil (117844) y Quito (91736); Llega lo vuelve regla de despacho por región. Nadie enruta por región antes de vender.
+2. Decide por ciudad y en dólares: compara contra entrega y prepago, y elige transportadora fija, exclusión o pago anticipado. Ahorro: hasta $1.73 por orden.
+3. Día cero: no usa historial, así que un dropshipper sin órdenes audita igual.
+Se copia porque es replicable: un prompt maestro más un Artifact; cualquier usuario de Dropi lo corre en dos minutos con su cuenta, para cualquier producto y país, sin integraciones.
 ```
 
 ### Pregunta 4 — Cómo usa la inteligencia artificial y el MCP (15%)
 ```text
-Usa 5 herramientas reales de lectura del MCP oficial de Dropi Ecuador (`https://mcp.dropi.co/mcp`): `list_carriers`, `list_departments`, `list_products(get_stock=true)`, `search_cities` y `quote_shipping` (en modo COD y Prepago). La IA orquesta automáticamente la búsqueda de proveedores respaldo del mismo producto, resuelve 12 ciudades de Costa, Sierra y Amazonía, cotiza en vivo las 4 transportadoras (GINTRACOM, VELOCES, SERVIENTREGA, LAARCOURIER) y sintetiza las reglas de segmentación para Ads, asignación de bodega dual y ahorro en Prepago dentro de un Artifact interactivo. Cumple estrictamente las reglas: nunca llama `create_order` ni consulta ni almacena datos personales de compradores.
+Herramientas: 5 de lectura del MCP oficial (https://mcp.dropi.co/mcp): list_products(get_stock=true) para producto y respaldos, list_carriers y list_departments para el mapa, search_cities para resolver 12 ciudades y quote_shipping por ciudad y transportadora, en COD y con cash_on_delivery=false.
+
+La IA decide: qué proveedores respaldo hay, qué ciudades quedan en rojo, amarillo o verde, qué transportadora fijar en cada una, dónde conviene prepago y qué región despacha desde cada bodega.
+
+Antes lo hacía una persona: cotizar ciudad por ciudad, armar la planilla, adivinar cobertura y descubrir el rechazo al pagar el flete. Datos reales: Nueva Loja con 2 de 4 transportadoras, Tena y Puerto Quito a $8.33, prepago $1.73 más barato. Sin create_order ni datos de compradores.
 ```
 
 ### Pregunta 5 — Qué funciona hoy de verdad y qué está simulado (10%)
 ```text
-100% REAL HOY (ejecutado en vivo contra mi cuenta de Dropi Ecuador vía MCP): listado de 4 transportadoras y 24 provincias, búsqueda de productos con stock real (IDs 117844 con 376 uds en GYE, 91736 con 100 uds y 210844 con 120 uds en UIO), resolución de 12 ciudades, cotización real de fletes COD y detección de falta de cobertura en Nueva Loja/ciudades intermedias, y cotización real en modo Prepago (`cash_on_delivery=false`).
-SIMULADO (declarado con transparencia): al tener 0 órdenes previas en mi cuenta, las tasas de entrega proyectadas (68% base vs 81% esperado) y el simulador de utilidad mensual en el Artifact usan benchmarks estándar de COD LATAM como supuestos explícitos, no historial propio.
+REAL, en vivo con el MCP oficial en mi cuenta de Dropi Ecuador: list_products(get_stock=true) devolvió BASTA 117844 en Guayaquil (376 uds, $7.00), 91736 en Quito (100 uds, $5.75) y respaldo 210844 (120 uds, $7.50); list_carriers, list_departments y search_cities resolvieron 4 transportadoras, 24 provincias y 12 ciudades; quote_shipping devolvió fletes reales COD (Nueva Loja sin VELOCES ni SERVIENTREGA, Tena y Puerto Quito a $8.33) y prepago con cash_on_delivery=false (ahorros de $0.86 a $1.73). El Artifact muestra esos datos capturados.
+
+SIMULADO, declarado: con 0 órdenes en mi cuenta, las tasas de entrega (68% base, 81% proyectada), el 40% de rechazo y el simulador de utilidad usan benchmarks COD LATAM como supuestos explícitos, no historial propio.
 ```
 
 ---
@@ -124,24 +128,21 @@ Artifact con el mapa de cobertura, la matriz de 12 por 4, la comparación de bod
 
 ---
 
-## 4. Guion del Video de 60 Segundos (en español · máx. 1080p · SIN música con copyright)
+## 4. Estructura del Video de 60 Segundos (alineado al timeline oficial de Dropi)
 
-> **Tip de oro (Numeral 10.3):** La Etapa 1 usa **transcripción automática** del video. Habla claro, a ritmo natural, sin música de fondo, grabando tu pantalla en **1080p** (NO 4K) mientras navegas las 4 pestañas de `pre-vuelo-cod-ecuador.html`.
+> **Video listo para subir:** `video/pre-vuelo-cod-ecuador-60s-final.mp4` (1920×1080 exacto, 30 fps, narración en español `es-EC-LuisNeural`, sin música con derechos de autor, < 60 s).
 
-* **[0:00 – 0:10] Gancho + Problema (Pantalla: Pestaña 1 — Resumen Ejecutivo):**
-  *"Hola, soy dropshipper en Ecuador arrancando en Dropi. El mayor error al lanzar pauta es vender a todo el país con un solo proveedor y quemar dinero en devoluciones por zonas sin cobertura o envíos lentos."*
+* **[0:00 – 0:10] Quién eres y qué problema tenías:**
+  *"Soy Víctor Banchón, dropshipper en Ecuador arrancando en Dropi sin órdenes. El problema: pautar a todo el país con una sola bodega quema dinero en zonas sin cobertura y devoluciones."*
 
-* **[0:10 – 0:26] Demostración MCP Real — Matriz 12 Ciudades (Pantalla: Pestaña 2 — clic en filtros y botón "Ver Ahorro Prepago"):**
-  *"Creé Pre-Vuelo Logístico COD conectado en vivo al MCP oficial de Dropi. Sin tener órdenes previas ni datos de compradores, audité el juego BASTA en doce ciudades de Ecuador: el MCP reveló que en Nueva Loja Servientrega y Veloces no tienen cobertura, que en Tena y Puerto Quito el flete contra entrega sube a ocho dólares con treinta y tres, y que pasar esas zonas a prepago ahorra hasta un dólar setenta y tres en flete."*
+* **[0:10 – 0:30] Tu solución funcionando:**
+  *"Creé Pre-Vuelo Logístico COD: audita en vivo el MCP de Dropi antes de pautar el juego BASTA a $25. Consulta 12 ciudades × 4 transportadoras y 3 proveedores, sin órdenes previas ni datos personales. En vivo detecta que Nueva Loja solo tiene 2 de 4 transportadoras, Tena y Puerto Quito llegan a $8.33, y al cotizar Prepago en el MCP el flete baja hasta $1.73 por orden."*
 
-* **[0:26 – 0:42] Innovación — Bodega Dual (Pantalla: Pestaña 3 — Bodega Dual Costa + Sierra):**
-  *"Además descubrió una Bodega Dual real: stock en Guayaquil y dos proveedores en Quito con quinientas noventa y seis unidades combinadas. Enrutar Costa desde Guayaquil y Sierra desde Quito ahorra dos dólares ochenta y seis por orden y entrega más rápido."*
+* **[0:30 – 0:50] Qué mejora en tus órdenes entregadas:**
+  *"¿Qué mejora las entregas? El MCP descubrió una Bodega Dual real: Guayaquil y Quito, 596 unidades. Costa sale de Guayaquil y Sierra de Quito: −$2.86 por orden, entrega local rápida y cero quiebres. Pasamos de 68% a 81% de órdenes entregadas: +13 puntos (+19.1%) con el mismo presupuesto. Fletes y stock son 100% reales del MCP; las tasas, modeladas con benchmarks."*
 
-* **[0:42 – 0:55] Impacto en Entregas — 35% Rúbrica (Pantalla: Pestaña 4 — mueve brevemente el slider de órdenes):**
-  *"Con estas reglas antes de pautar —y aclarando que los fletes son cien por ciento reales del MCP y las tasas son modeladas con benchmarks— proyectamos subir de sesenta y ocho a ochenta y un por ciento de órdenes entregadas: trece puntos más con el mismo presupuesto."*
-
-* **[0:55 – 1:00] Cierre:**
-  *"Pre-Vuelo Logístico COD: menos devoluciones desde el primer clic."*
+* **[0:50 – 0:60] Por qué debería ganar:**
+  *"¿Por qué debe ganar? Porque previene devoluciones antes de pautar y funciona hoy con datos reales del MCP, incluso con 0 órdenes. Replicable en los 11 países de Dropi. Pre-Vuelo Logístico COD."*
 
 ---
 
