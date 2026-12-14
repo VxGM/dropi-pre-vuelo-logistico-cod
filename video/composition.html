@@ -1,0 +1,445 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=block" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F3EC; --card:#FFFDF9; --rule:#D8D1C4; --ink:#14171A; --ink2:#4A4F55; --ink3:#7C7F82;
+  --verm:#D9480F; --green:#0F6B4A; --amber:#9A5804; --red:#B42318; --cobalt:#1D4ED8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--paper)}
+body{font-family:"Public Sans","Segoe UI",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.mono{font-family:"IBM Plex Mono",Consolas,monospace}
+#stage{position:absolute;inset:0;
+  background-image:
+   linear-gradient(rgba(20,23,26,.045) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(20,23,26,.045) 1px,transparent 1px),
+   linear-gradient(rgba(20,23,26,.07) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(20,23,26,.07) 1px,transparent 1px);
+  background-size:24px 24px,24px 24px,192px 192px,192px 192px;background-position:0 0,0 0,0 0,0 0}
+/* header */
+#hdr{position:absolute;left:192px;right:192px;top:108px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:16px;font-weight:800;font-size:24px;letter-spacing:-.01em}
+.brand .mark{width:36px;height:36px}
+.brand .sub{font-weight:500;color:var(--ink2);font-size:20px}
+.chap{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:600;color:var(--ink2);letter-spacing:.06em;text-transform:uppercase}
+.chap b{color:var(--verm);font-weight:800}
+#prog{position:absolute;left:192px;right:192px;top:172px;height:1px;background:var(--rule)}
+#progFill{position:absolute;left:0;top:-1px;height:3px;background:var(--ink);width:0}
+.tick{position:absolute;top:-5px;width:1px;height:11px;background:var(--ink3)}
+/* scenes */
+.scene{position:absolute;left:192px;right:192px;top:200px;height:640px;opacity:0}
+.kicker{font-size:19px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--verm);display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:28px;height:2px;background:var(--verm)}
+.card{background:var(--card);border:1px solid var(--rule)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border:1.5px solid currentColor;background:var(--card)}
+.badge.real{color:var(--green)} .badge.sim{color:var(--amber)}
+.badge i{width:9px;height:9px;background:currentColor;display:inline-block}
+/* subtitles */
+#subwrap{position:absolute;left:192px;right:192px;bottom:120px;height:96px;display:flex;align-items:flex-end;justify-content:center}
+#sub{max-width:1536px;background:var(--ink);color:#FFFDF9;font-size:32px;font-weight:600;line-height:1.3;padding:14px 28px;text-align:center;letter-spacing:-.005em;opacity:0}
+/* scene 1 */
+.h1{font-size:84px;line-height:1.0;font-weight:900;letter-spacing:-.035em}
+.h1 .v{color:var(--verm)}
+.risk{display:flex;gap:20px;align-items:flex-start;padding:20px 0;border-top:1px solid var(--rule)}
+.risk .ic{width:40px;height:40px;flex:0 0 40px}
+.risk .t{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.risk .d{font-size:21px;color:var(--ink2);margin-top:4px}
+/* matrix */
+table.mx{border-collapse:collapse;width:100%;font-size:22px;table-layout:fixed}
+svg text{paint-order:stroke;stroke:#FFFDF9;stroke-width:5px;stroke-linejoin:round} svg text.nh{stroke:none}
+.mx th{font-size:15px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);font-weight:700;text-align:right;padding:0 16px 10px;border-bottom:1.5px solid var(--ink)}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx td{height:39px;padding:0 16px;border-bottom:1px solid var(--rule);text-align:right;font-weight:600;position:relative;white-space:nowrap}
+.mx td.city{font-weight:700}
+.mx td.city small{font-weight:500;color:var(--ink3);font-size:16px;margin-left:8px}
+.mx .nd{color:var(--red);font-weight:800;font-size:17px;letter-spacing:.06em}
+.mx .zone{display:inline-block;width:12px;height:12px;margin-right:12px;vertical-align:1px}
+.mx tr{transition:none}
+.delta{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:15px;font-weight:800;color:#FFFDF9;background:var(--green);padding:2px 7px;opacity:0}
+.ring{position:absolute;inset:3px 4px;border:2.5px solid var(--red);opacity:0}
+.log{font-size:19px;line-height:1.35;padding:14px 0;border-bottom:1px solid var(--rule);display:flex;gap:14px;align-items:flex-start;opacity:0}
+.log .ok{width:24px;height:24px;flex:0 0 24px;margin-top:1px}
+.log .fn{font-weight:600;color:var(--ink)}
+.log .r{color:var(--ink2);font-family:"Public Sans","Segoe UI",sans-serif;font-size:19px;margin-top:2px}
+/* toggle */
+.tog{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:700}
+.tog .sw{width:62px;height:32px;border:1.5px solid var(--ink);position:relative;background:var(--card)}
+.tog .kn{position:absolute;top:3px;left:3px;width:24px;height:24px;background:var(--ink)}
+/* scene 3 */
+.wh{padding:22px 26px;display:flex;gap:22px;align-items:flex-start}
+.wh .ic{width:48px;height:48px;flex:0 0 48px}
+.wh .n{font-size:27px;font-weight:800;letter-spacing:-.01em}
+.wh .m{font-size:20px;color:var(--ink2);margin-top:6px;line-height:1.45}
+.wh .m b{color:var(--ink);font-weight:700}
+.big{font-weight:900;letter-spacing:-.04em}
+/* scene 4 */
+.bar{height:64px;background:#EDE8DD;position:relative;border:1px solid var(--rule)}
+.bar .f{position:absolute;left:0;top:0;bottom:0}
+.bar .lab{position:absolute;right:-150px;top:0;bottom:0;display:flex;align-items:center;font-size:44px;font-weight:900;letter-spacing:-.03em;width:140px}
+.dot{position:absolute;width:30px;height:30px;border:1.5px solid var(--rule);background:var(--card)}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="hdr">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 36 36"><rect x="1" y="1" width="34" height="34" fill="#14171A"/><path d="M8 25 L18 9 L28 25" fill="none" stroke="#D9480F" stroke-width="3.2" stroke-linejoin="miter"/><line x1="12" y1="20" x2="24" y2="20" stroke="#FFFDF9" stroke-width="2.4"/></svg>
+    <span>Pre-Vuelo Logístico COD</span><span class="sub">Dropi Ecuador · MCP oficial</span>
+  </div>
+  <div class="chap"><b id="chapN">01</b><span>/ 05</span><span id="chapT">El problema</span></div>
+</div>
+<div id="prog"><div id="progFill"></div></div>
+
+<!-- ============ SCENE 1 ============ -->
+<section class="scene" id="s1">
+  <div style="position:absolute;left:0;top:10px;width:820px">
+    <div class="kicker" id="s1k">El problema</div>
+    <div class="h1" id="s1h" style="margin-top:26px">Una sola bodega.<br>Pauta a todo el país.<br><span class="v">Sin filtro logístico.</span></div>
+    <div style="margin-top:44px" id="s1risks">
+      <div class="risk"><svg class="ic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#B42318" stroke-width="2.5"/><line x1="8" y1="8" x2="32" y2="32" stroke="#B42318" stroke-width="2.5"/></svg>
+        <div><div class="t">Zonas sin cobertura</div><div class="d">Pautas donde la transportadora no llega</div></div></div>
+      <div class="risk"><svg class="ic" viewBox="0 0 40 40"><path d="M6 30 L16 20 L22 25 L34 10" fill="none" stroke="#B42318" stroke-width="2.5"/><path d="M26 10 H34 V18" fill="none" stroke="#B42318" stroke-width="2.5"/></svg>
+        <div><div class="t">Flete contra entrega que se dispara</div><div class="d">Periferia y Amazonía pagan más por cada envío</div></div></div>
+      <div class="risk"><svg class="ic" viewBox="0 0 40 40"><rect x="6" y="12" width="28" height="20" fill="none" stroke="#B42318" stroke-width="2.5"/><path d="M14 22 H26 M14 22 L18 18 M14 22 L18 26" fill="none" stroke="#B42318" stroke-width="2.5"/></svg>
+        <div><div class="t">Devoluciones COD</div><div class="d">Tránsitos largos, rechazo en puerta</div></div></div>
+    </div>
+  </div>
+  <svg id="map1" style="position:absolute;right:20px;top:0" width="640" height="640"></svg>
+</section>
+
+<!-- ============ SCENE 2 ============ -->
+<section class="scene" id="s2">
+  <div style="position:absolute;left:0;top:0;width:560px">
+    <div class="kicker">Auditoría en vivo</div>
+    <div style="font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-top:18px">Consulta al MCP<br>de Dropi Ecuador</div>
+    <div class="card" style="margin-top:24px;padding:18px 22px;display:flex;gap:18px;align-items:center" id="prod">
+      <svg width="54" height="54" viewBox="0 0 54 54"><rect x="3" y="12" width="48" height="36" fill="none" stroke="#14171A" stroke-width="2.4"/><path d="M3 12 L13 4 H41 L51 12" fill="none" stroke="#14171A" stroke-width="2.4"/><rect x="21" y="12" width="12" height="12" fill="#D9480F"/></svg>
+      <div><div style="font-size:24px;font-weight:800">BASTA Juego de Mesa</div>
+        <div style="font-size:19px;color:var(--ink2);margin-top:3px">Precio de venta <b style="color:var(--ink)">$25.00 USD</b><br>0 órdenes previas · 0 datos personales</div></div>
+    </div>
+    <div style="margin-top:10px" id="logs"></div>
+  </div>
+  <div style="position:absolute;left:620px;right:0;top:0">
+    <div style="display:flex;justify-content:space-between;align-items:center;height:44px;margin-bottom:14px">
+      <span class="badge real"><i></i>100% real · MCP Dropi</span>
+      <div class="tog" id="tog"><span id="togL">Contra entrega (COD)</span><div class="sw"><div class="kn" id="kn"></div></div><span style="color:var(--ink3)" id="togR">Prepago</span></div>
+    </div>
+    <table class="mx" id="mx"><colgroup><col style="width:250px"><col><col style="width:120px"><col style="width:190px"><col style="width:160px"></colgroup><thead><tr><th>Ciudad</th><th>GINTRACOM</th><th>VELOCES</th><th>SERVIENTREGA</th><th>LAARCOURIER</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<!-- ============ SCENE 3 ============ -->
+<section class="scene" id="s3">
+  <svg id="map3" style="position:absolute;left:-10px;top:-10px" width="700" height="660"></svg>
+  <div style="position:absolute;left:740px;right:0;top:0">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="kicker">Innovación · Bodega Dual</div>
+      <span class="badge real"><i></i>Stock real · MCP</span>
+    </div>
+    <div class="card wh" style="margin-top:20px;border-left:5px solid var(--verm)" id="whG">
+      <svg class="ic" viewBox="0 0 48 48"><path d="M4 20 L24 6 L44 20 V44 H4 Z" fill="none" stroke="#D9480F" stroke-width="2.6"/><rect x="15" y="28" width="18" height="16" fill="none" stroke="#D9480F" stroke-width="2.6"/></svg>
+      <div style="flex:1"><div class="n">Costa · Guayaquil</div>
+        <div class="m">ID <b>117844</b> · <b>376 uds</b> · costo <b>$7.00</b></div></div>
+    </div>
+    <div class="card wh" style="margin-top:14px;border-left:5px solid var(--cobalt)" id="whQ">
+      <svg class="ic" viewBox="0 0 48 48"><path d="M4 20 L24 6 L44 20 V44 H4 Z" fill="none" stroke="#1D4ED8" stroke-width="2.6"/><rect x="15" y="28" width="18" height="16" fill="none" stroke="#1D4ED8" stroke-width="2.6"/></svg>
+      <div style="flex:1"><div class="n">Sierra · Quito</div>
+        <div class="m">ID <b>91736</b> · <b>100 uds</b> · costo <b>$5.75</b><br>Respaldo ID <b>210844</b> · <b>120 uds</b> · costo <b>$7.50</b></div></div>
+    </div>
+    <div style="margin-top:22px" id="stockBar">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:19px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)">Stock combinado</span><span class="big" style="font-size:44px" id="stockN">596 uds</span></div>
+      <div style="display:flex;height:22px;margin-top:8px;border:1px solid var(--ink)" id="sbar">
+        <div style="background:var(--verm);width:0" data-w="63.09"></div><div style="background:var(--cobalt);width:0" data-w="16.78"></div><div style="background:#7A9BF0;width:0" data-w="20.13"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:22px;padding:20px 26px" id="save">
+      <div style="font-size:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)">Orden en Quito · costo + flete</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">
+        <div><div style="font-size:18px;color:var(--ink2)">Desde Guayaquil</div><div style="font-size:34px;font-weight:800;text-decoration:line-through;text-decoration-thickness:2px;color:var(--ink3)">$12.95</div></div>
+        <svg width="40" height="20" viewBox="0 0 40 20"><path d="M0 10 H36 M28 3 L36 10 L28 17" fill="none" stroke="#14171A" stroke-width="2.4"/></svg>
+        <div><div style="font-size:18px;color:var(--ink2)">Desde Quito</div><div style="font-size:34px;font-weight:800">$10.09</div></div>
+        <div style="text-align:right"><div style="font-size:18px;color:var(--green);font-weight:700">Ahorro por orden</div><div class="big" style="font-size:52px;color:var(--green);line-height:1">−$2.86</div></div>
+      </div>
+      <div style="font-size:17px;color:var(--ink2);margin-top:8px">$1.25 menos en costo + $1.61 menos en flete ($5.95 → $4.34 local)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENE 4 ============ -->
+<section class="scene" id="s4">
+  <div style="position:absolute;left:0;top:0;width:880px">
+    <div class="kicker">Impacto · órdenes entregadas</div>
+    <div style="display:flex;align-items:baseline;gap:26px;margin-top:20px">
+      <div class="big" style="font-size:150px;line-height:.9;color:var(--verm)" id="ppN">+13 pp</div>
+      <div style="font-size:26px;font-weight:700;line-height:1.25"><span id="pctN">+19.1%</span> más órdenes<br>entregadas, mismo<br>presupuesto de pauta</div>
+    </div>
+    <div style="margin-top:50px">
+      <div style="font-size:21px;font-weight:700;margin-bottom:10px">Sin Pre-Vuelo <span style="color:var(--ink3);font-weight:500">· pauta nacional, 1 bodega</span></div>
+      <div class="bar" style="width:700px"><div class="f" id="b1" style="background:var(--ink3)"></div><div class="lab" id="b1l" style="color:var(--ink2)">68%</div></div>
+      <div style="font-size:21px;font-weight:700;margin:30px 0 10px">Con Pre-Vuelo <span style="color:var(--ink3);font-weight:500">· semáforo + Bodega Dual</span></div>
+      <div class="bar" style="width:700px"><div class="f" id="b2" style="background:var(--green)"></div><div class="lab" id="b2l" style="color:var(--green)">81%</div></div>
+    </div>
+    <div style="font-size:18px;color:var(--ink2);margin-top:28px" id="formula">Modelo: 78% (excluir zonas rojas en COD) + 4 pp (Bodega Dual) − 1 pp (quiebre residual) = 81%</div>
+  </div>
+  <div style="position:absolute;right:0;top:0;width:560px">
+    <div style="font-size:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)">De cada 100 órdenes</div>
+    <div style="position:relative;height:400px;margin-top:16px" id="dots"></div>
+    <div style="display:flex;gap:22px;font-size:18px;font-weight:600;color:var(--ink2);margin-top:6px">
+      <span><i style="display:inline-block;width:14px;height:14px;background:var(--ink3);vertical-align:-1px;margin-right:8px"></i>Entregadas hoy</span>
+      <span><i style="display:inline-block;width:14px;height:14px;background:var(--green);vertical-align:-1px;margin-right:8px"></i>+13 recuperadas</span>
+    </div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;display:flex;gap:18px;align-items:center" id="transp">
+    <span class="badge real" style="font-size:19px;padding:10px 16px"><i></i>Fletes y stock: 100% MCP real</span>
+    <span class="badge sim" style="font-size:19px;padding:10px 16px"><i></i>Tasas: modeladas con benchmarks COD</span>
+  </div>
+</section>
+
+<!-- ============ SCENE 5 ============ -->
+<section class="scene" id="s5">
+  <div style="position:absolute;left:0;right:0;top:90px;text-align:center">
+    <svg width="96" height="96" viewBox="0 0 36 36" id="s5m"><rect x="1" y="1" width="34" height="34" fill="#14171A"/><path d="M8 25 L18 9 L28 25" fill="none" stroke="#D9480F" stroke-width="3.2"/><line x1="12" y1="20" x2="24" y2="20" stroke="#FFFDF9" stroke-width="2.4"/></svg>
+    <div class="big" style="font-size:118px;line-height:1;margin-top:34px" id="s5t">Pre-Vuelo Logístico <span style="color:var(--verm)">COD</span></div>
+    <div style="font-size:38px;font-weight:600;color:var(--ink2);margin-top:28px" id="s5s">Menos devoluciones desde el primer clic · Dropi Ecuador MCP</div>
+    <div style="display:flex;justify-content:center;gap:18px;margin-top:46px" id="s5b">
+      <span class="badge real"><i></i>list_products · search_cities · quote_shipping</span>
+      <span class="badge" style="color:var(--ink)"><i></i>Sin datos personales · sin create_order</span>
+    </div>
+  </div>
+</section>
+
+<div id="subwrap"><div id="sub"></div></div>
+
+<script>
+const TL = window.TIMELINE || {scenes:[{id:"s1",start:0,end:8},{id:"s2",start:8,end:28},{id:"s3",start:28,end:40},{id:"s4",start:40,end:52},{id:"s5",start:52,end:57}],cues:[],duration:57};
+const $ = id => document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const p=(t,a,d)=>clamp((t-a)/d);
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+
+/* ---------- Ecuador geometry ---------- */
+const OUTLINE=[[-78.85,1.45],[-78.3,1.2],[-77.4,0.85],[-76.9,0.3],[-76.3,0.4],[-75.7,0.05],[-75.25,-0.1],[-75.55,-0.55],[-75.3,-0.95],[-75.6,-1.55],[-76.6,-2.6],[-77.85,-3.0],[-78.35,-3.4],[-78.55,-4.1],[-78.7,-4.6],[-79.3,-4.95],[-79.65,-4.45],[-80.3,-4.45],[-80.45,-3.95],[-80.15,-3.45],[-79.85,-2.9],[-79.8,-2.55],[-80.05,-2.6],[-80.3,-2.5],[-80.6,-2.45],[-80.95,-2.2],[-80.75,-1.6],[-80.9,-1.05],[-80.45,-0.6],[-80.1,-0.05],[-80.05,0.6],[-79.6,0.95],[-79.0,1.15]];
+const CITIES={gye:["Guayaquil",-79.89,-2.19,"g"],uio:["Quito",-78.47,-0.18,"g"],cue:["Cuenca",-79.0,-2.9,"a"],man:["Manta",-80.71,-0.95,"a"],amb:["Ambato",-78.62,-1.24,"a"],sto:["Santo Domingo",-79.17,-0.25,"a"],mac:["Machala",-79.96,-3.26,"a"],esm:["Esmeraldas",-79.65,0.96,"a"],loj:["Loja",-79.2,-4.0,"a"],nlo:["Nueva Loja",-76.88,0.08,"r"],ten:["Tena",-77.81,-0.99,"r"],pqu:["Puerto Quito",-79.25,0.12,"r"]};
+const ZC={g:"#0F6B4A",a:"#9A5804",r:"#B42318"};
+const LBL={gye:[-14,6,"end"],uio:[14,-8,"start"],cue:[14,6,"start"],man:[-14,6,"end"],amb:[14,8,"start"],sto:[-14,16,"end"],mac:[-14,6,"end"],esm:[14,-4,"start"],loj:[14,6,"start"],nlo:[0,26,"middle"],ten:[14,6,"start"],pqu:[0,-14,"middle"]};
+function proj(k,ox,oy){return ([lo,la])=>[ox+(lo+81.1)*k, oy+(1.6-la)*k]}
+function drawMap(svg,k,ox,oy,opt){
+  const P=proj(k,ox,oy);
+  // graticule
+  const g0=el("g",{},svg);
+  for(let lo=-81;lo<=-75;lo++){const a=P([lo,1.6]),b=P([lo,-5.1]);el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"#D8D1C4","stroke-width":1,"stroke-dasharray":"2 6"},g0)}
+  for(let la=1;la>=-5;la--){const a=P([-81.1,la]),b=P([-75.0,la]);el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"#D8D1C4","stroke-width":1,"stroke-dasharray":"2 6"},g0)}
+  const d="M"+OUTLINE.map(q=>P(q).map(v=>v.toFixed(1)).join(",")).join("L")+"Z";
+  el("path",{d,fill:"#FFFDF9",stroke:"#14171A","stroke-width":2,"stroke-linejoin":"round"},svg);
+  return P;
+}
+
+/* ---------- Scene 1 map ---------- */
+const m1=$("map1"); const P1=drawMap(m1,92,40,30);
+const s1lines=[], s1dots=[];
+const hub1=P1([CITIES.gye[1],CITIES.gye[2]]);
+Object.entries(CITIES).forEach(([id,c],i)=>{
+  if(id==="gye")return;
+  const q=P1([c[1],c[2]]);
+  const len=Math.hypot(q[0]-hub1[0],q[1]-hub1[1]);
+  const ln=el("line",{x1:hub1[0],y1:hub1[1],x2:q[0],y2:q[1],stroke:c[3]==="r"?"#B42318":"#14171A","stroke-width":c[3]==="r"?2.2:1.4,"stroke-dasharray":len,"stroke-dashoffset":len,opacity:c[3]==="r"?1:.5},m1);
+  s1lines.push([ln,len,i]);
+});
+Object.entries(CITIES).forEach(([id,c],i)=>{
+  const q=P1([c[1],c[2]]); const g=el("g",{opacity:0},m1);
+  if(c[3]==="r"){ el("circle",{cx:q[0],cy:q[1],r:15,fill:"none",stroke:"#B42318","stroke-width":2},g);
+    el("path",{d:`M${q[0]-6},${q[1]-6}L${q[0]+6},${q[1]+6}M${q[0]+6},${q[1]-6}L${q[0]-6},${q[1]+6}`,stroke:"#B42318","stroke-width":2.6},g);
+  } else if(id!=="gye") el("circle",{cx:q[0],cy:q[1],r:6,fill:"#FFFDF9",stroke:"#14171A","stroke-width":2},g);
+  const L=LBL[id]; const tx=el("text",{x:q[0]+L[0]*(c[3]==="r"?1.3:1),y:q[1]+L[1],"text-anchor":L[2],"font-size":c[3]==="r"?19:16,"font-weight":c[3]==="r"?800:600,fill:c[3]==="r"?"#B42318":"#4A4F55"},g); tx.textContent=c[0];
+  s1dots.push([g,id,i]);
+});
+const hubG=el("g",{},m1);
+el("rect",{x:hub1[0]-16,y:hub1[1]-16,width:32,height:32,fill:"#D9480F"},hubG);
+el("path",{d:`M${hub1[0]-9},${hub1[1]+8}V${hub1[1]-2}L${hub1[0]},${hub1[1]-9}L${hub1[0]+9},${hub1[1]-2}V${hub1[1]+8}Z`,fill:"none",stroke:"#FFFDF9","stroke-width":2.2},hubG);
+const hubT=el("g",{},m1);
+const HX=380,HY=560; el("rect",{x:HX,y:HY,width:250,height:62,fill:"#14171A"},hubT);
+let t1=el("text",{x:HX+18,y:HY+26,"font-size":15,"font-weight":700,fill:"#D9480F","letter-spacing":"1.5",class:"nh"},hubT);t1.textContent="1 BODEGA";
+let t2=el("text",{x:HX+18,y:HY+50,"font-size":19,"font-weight":700,fill:"#FFFDF9",class:"nh"},hubT);t2.textContent="Guayaquil → todo el país";
+
+/* ---------- Scene 2 matrix ---------- */
+const ROWS=[
+ ["gye","Guayaquil","Costa","g",4.34,4.72,5.40,6.56,{2:[3.67,1.73]}],
+ ["uio","Quito","Sierra","g",5.95,5.87,6.89,6.56],
+ ["cue","Cuenca","Sierra","a",5.95,null,6.63,6.56],
+ ["man","Manta","Costa","a",5.95,null,6.63,6.56],
+ ["amb","Ambato","Sierra","a",5.95,null,6.89,6.56],
+ ["sto","Santo Domingo","Sierra","a",5.95,null,6.89,6.56],
+ ["mac","Machala","Costa","a",5.95,null,6.63,6.56],
+ ["esm","Esmeraldas","Costa","a",5.95,null,6.89,6.56],
+ ["loj","Loja","Sierra","a",5.95,null,6.63,6.56],
+ ["ten","Tena","Amazonía","r",5.95,null,8.33,7.90],
+ ["nlo","Nueva Loja","Amazonía","r",5.95,null,null,7.90,{0:[5.09,0.86]}],
+ ["pqu","Puerto Quito","Periferia","r",6.53,null,8.33,7.08,{2:[6.61,1.72]}],
+];
+const tb=$("mx").querySelector("tbody"); const cells=[];
+ROWS.forEach((r,i)=>{
+  const tr=document.createElement("tr"); tr.style.opacity=0;
+  tr.innerHTML=`<td class="city"><span class="zone" style="background:${ZC[r[3]]}"></span>${r[1]}<small>${r[2]}</small></td>`+
+    [4,5,6,7].map(j=>`<td>${r[j]===null?'<span class="nd">N/D</span>':'<span class="v">$'+r[j].toFixed(2)+'</span>'}<span class="ring"></span><span class="delta"></span></td>`).join("");
+  tb.appendChild(tr); cells.push(tr);
+});
+const LOGS=[
+ ["list_products",'(search:"BASTA", get_stock:true)',"3 proveedores · 596 uds en stock"],
+ ["list_carriers · list_departments","","4 transportadoras · 24 provincias"],
+ ["search_cities",' ×12',"Costa, Sierra, Amazonía y periferia"],
+ ["quote_shipping",'(cash_on_delivery:true)',"<span id='qn'>0</span> / 48 cotizaciones COD"],
+ ["quote_shipping",'(cash_on_delivery:false)',"Prepago en zonas críticas"],
+];
+const logBox=$("logs"); const logEls=LOGS.map(l=>{const d=document.createElement("div");d.className="log";
+  d.innerHTML=`<svg class="ok" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" fill="#0F6B4A"/><path d="M6 12.5 L10.5 17 L18 8" fill="none" stroke="#FFFDF9" stroke-width="2.6"/></svg><div><div class="fn mono">${l[0]}<span style="color:#7C7F82;font-weight:500">${l[1]}</span></div><div class="r">${l[2]}</div></div>`;
+  logBox.appendChild(d);return d});
+
+/* ---------- Scene 3 map ---------- */
+const m3=$("map3"); const P3=drawMap(m3,92,130,12);
+const GYE=P3([CITIES.gye[1],CITIES.gye[2]]), UIO=P3([CITIES.uio[1],CITIES.uio[2]]);
+const ROUTE={man:"gye",mac:"gye",esm:"gye",cue:"gye",loj:"gye",uio:"uio",amb:"uio",sto:"uio",nlo:"x",ten:"x",pqu:"x"};
+const s3routes=[], s3dots=[];
+Object.entries(ROUTE).forEach(([id,h],i)=>{
+  const c=CITIES[id]; const q=P3([c[1],c[2]]);
+  if(h!=="x"){ const H=h==="gye"?GYE:UIO; const col=h==="gye"?"#D9480F":"#1D4ED8";
+    if(id!=="uio"){ const mx=(H[0]+q[0])/2+(q[1]-H[1])*.12, my=(H[1]+q[1])/2-(q[0]-H[0])*.12;
+      const path=el("path",{d:`M${H[0]},${H[1]}Q${mx},${my} ${q[0]},${q[1]}`,fill:"none",stroke:col,"stroke-width":3},m3);
+      const L=path.getTotalLength(); path.setAttribute("stroke-dasharray",L); path.setAttribute("stroke-dashoffset",L);
+      s3routes.push([path,L,h]); }
+  }
+});
+Object.entries(ROUTE).forEach(([id,h])=>{
+  const c=CITIES[id]; const q=P3([c[1],c[2]]); const g=el("g",{opacity:0},m3);
+  if(id==="uio"){s3dots.push([g,h]);return;}
+  const col=h==="gye"?"#D9480F":h==="uio"?"#1D4ED8":"#B42318";
+  if(h==="x") el("circle",{cx:q[0],cy:q[1],r:8,fill:"none",stroke:col,"stroke-width":2.4,"stroke-dasharray":"3 3"},g);
+  else el("circle",{cx:q[0],cy:q[1],r:7,fill:"#FFFDF9",stroke:col,"stroke-width":2.6},g);
+  const L=id==="nlo"?[0,-16,"middle"]:LBL[id]; const tx=el("text",{x:q[0]+L[0],y:q[1]+L[1],"text-anchor":L[2],"font-size":16,"font-weight":600,fill:h==="x"?"#B42318":"#4A4F55"},g);tx.textContent=c[0];
+  s3dots.push([g,h]);
+});
+function hub(P,lab,col,sub,dx,anchor){const g=el("g",{opacity:0},m3);
+  el("rect",{x:P[0]-20,y:P[1]-20,width:40,height:40,fill:col},g);
+  el("path",{d:`M${P[0]-11},${P[1]+10}V${P[1]-2}L${P[0]},${P[1]-11}L${P[0]+11},${P[1]-2}V${P[1]+10}Z`,fill:"none",stroke:"#FFFDF9","stroke-width":2.4},g);
+  let a=el("text",{x:P[0]+dx,y:P[1]-4,"text-anchor":anchor,"font-size":24,"font-weight":800,fill:"#14171A"},g);a.textContent=lab;
+  let b=el("text",{x:P[0]+dx,y:P[1]+20,"text-anchor":anchor,"font-size":16,"font-weight":700,fill:col,"letter-spacing":"1"},g);b.textContent=sub;
+  return g}
+const hG=hub(GYE,"Guayaquil","#D9480F","BODEGA COSTA",-32,"end");
+const hQ=hub(UIO,"Quito","#1D4ED8","BODEGA SIERRA",32,"start");
+// legend for amazonia
+const lg=el("g",{opacity:0},m3); const lp=P3([-78.2,-4.75]);
+el("circle",{cx:lp[0],cy:lp[1],r:8,fill:"none",stroke:"#B42318","stroke-width":2.4,"stroke-dasharray":"3 3"},lg);
+let lt=el("text",{x:lp[0]+16,y:lp[1]+6,"font-size":17,"font-weight":700,fill:"#B42318"},lg);lt.textContent="Zona roja: solo Prepago";
+
+/* ---------- Scene 4 dots ---------- */
+const dotsBox=$("dots"); const dotEls=[];
+for(let i=0;i<100;i++){const d=document.createElement("div");d.className="dot";const r=Math.floor(i/10),c=i%10;d.style.left=(c*40)+"px";d.style.top=(r*40)+"px";dotsBox.appendChild(d);dotEls.push(d)}
+
+/* ---------- Progress ticks ---------- */
+TL.scenes.forEach(s=>{if(s.start>0){const k=document.createElement("div");k.className="tick";k.style.left=(s.start/TL.duration*100)+"%";$("prog").appendChild(k)}});
+
+const TITLES={s1:["01","El problema"],s2:["02","Auditoría en vivo · MCP"],s3:["03","Bodega Dual Costa ↔ Sierra"],s4:["04","Impacto en entregas"],s5:["05","Cierre"]};
+const cueT=c=>TL.cues.filter(q=>q.scene===c);
+
+function vis(node,o,dy){node.style.opacity=o; if(dy!==undefined) node.style.transform=`translateY(${dy}px)`}
+
+window.seek=function(t){
+  $("progFill").style.width=(clamp(t/TL.duration)*100)+"%";
+  let cur=TL.scenes[0];
+  TL.scenes.forEach(s=>{
+    const sec=$(s.id); const lt=t-s.start; const dur=s.end-s.start;
+    const fin=eo(p(t,s.start,0.45)), fout=s.id==="s5"?1:1-eio(p(t,s.end-0.35,0.35));
+    const o=(t>=s.start-0.001 && t<s.end+0.001)?Math.min(fin,fout):0;
+    sec.style.opacity=o; sec.style.transform=`translateY(${(1-fin)*18}px)`;
+    if(t>=s.start) cur=s;
+  });
+  const tt=TITLES[cur.id]; $("chapN").textContent=tt[0]; $("chapT").textContent=tt[1];
+
+  // subtitles
+  let sub=null; for(const c of TL.cues){ if(t>=c.start-0.08 && t<c.end+0.25){sub=c;} }
+  const S=$("sub");
+  if(sub){ if(S.textContent!==sub.text) S.textContent=sub.text;
+    S.style.opacity=Math.min(eo(p(t,sub.start-0.08,0.18)),1-p(t,sub.end+0.1,0.15)); }
+  else S.style.opacity=0;
+
+  /* ===== S1 ===== */
+  {const s=TL.scenes[0], l=t-s.start;
+   vis($("s1h"),eo(p(l,0.2,0.6)),(1-eo(p(l,0.2,0.6)))*20);
+   [...$("s1risks").children].forEach((r,i)=>vis(r,eo(p(l,3.6+i*0.7,0.5)),(1-eo(p(l,3.6+i*0.7,0.5)))*14));
+   s1lines.forEach(([ln,len,i])=>ln.setAttribute("stroke-dashoffset",len*(1-eio(p(l,1.0+i*0.12,0.7)))));
+   s1dots.forEach(([g,id,i])=>g.setAttribute("opacity",eo(p(l,1.4+i*0.12,0.4))));
+   hubT.setAttribute("opacity",eo(p(l,0.6,0.5)));
+  }
+  /* ===== S2 ===== */
+  {const s=TL.scenes[1], l=t-s.start, C=cueT("s2"); const c2=C[1].start-s.start, c3=C[2].start-s.start, c4=C[3].start-s.start;
+   logEls.forEach((e,i)=>{const st=[0.5,1.6,c2+0.2,c2+1.2,c4-0.2][i]; vis(e,eo(p(l,st,0.4)),(1-eo(p(l,st,0.4)))*10)});
+   const qn=document.getElementById("qn"); if(qn) qn.textContent=Math.round(48*clamp(p(l,c2+1.2,c3-c2-1.4)));
+   cells.forEach((tr,i)=>{const st=c2+0.9+i*((c3-c2-1.2)/12); tr.style.opacity=eo(p(l,st,0.3))});
+   // highlight phase
+   const hl=eo(p(l,c3,0.4))*(1-0.6*eo(p(l,c4,0.4)));
+   const focus={nlo:[2,3],ten:[3],pqu:[3]};
+   ROWS.forEach((r,i)=>{const tr=cells[i]; const isF=r[0] in focus; const tds=tr.children;
+     if(l>c3) tr.style.opacity=Math.min(tr.style.opacity, isF?1:1-0.6*hl);
+     [1,2,3,4].forEach(j=>{const ring=tds[j].querySelector(".ring"); const on=isF && focus[r[0]].includes(j) && !(r[0]==="ten"||r[0]==="pqu")?1:0;
+       let o=0; if(r[0]==="nlo" && (j===2||j===3)) o=eo(p(l,c3+0.3,0.3)); if((r[0]==="ten"||r[0]==="pqu") && j===3) o=eo(p(l,c3+2.2,0.3));
+       ring.style.opacity=o*(1-eo(p(l,c4,0.3)));});
+   });
+   // prepaid toggle
+   const pp=eio(p(l,c4,0.45)); $("kn").style.left=(3+pp*30)+"px"; $("kn").style.background=pp>0.5?"#0F6B4A":"#14171A";
+   $("togR").style.color=pp>0.5?"#0F6B4A":"#7C7F82"; $("togL").style.color=pp>0.5?"#7C7F82":"#14171A";
+   ROWS.forEach((r,i)=>{const pr=r[8]; if(!pr)return; const tds=cells[i].children;
+     Object.entries(pr).forEach(([j,[nv,dlt]])=>{const td=tds[+j+1]; const v=td.querySelector(".v"); const d=td.querySelector(".delta");
+       const on=p(l,c4+0.4+i*0.02,0.01)>=1;
+       const k=eo(p(l,c4+0.4,0.5));
+       if(on){v.textContent="$"+nv.toFixed(2); v.style.color="#0F6B4A"; v.style.marginRight="76px"; d.textContent="−$"+dlt.toFixed(2); d.style.opacity=k; td.style.background="rgba(15,107,74,.08)"}
+       else {v.textContent="$"+r[+j+4].toFixed(2); v.style.color=""; v.style.marginRight="0"; d.style.opacity=0; td.style.background=""}
+       if(l>c4) cells[i].style.opacity=1;
+     });
+   });
+   if(l>c4){ROWS.forEach((r,i)=>{if(!r[8]) cells[i].style.opacity=Math.max(0.4, 1-0.6*eo(p(l,c4,0.4)))})}
+  }
+  /* ===== S3 ===== */
+  {const s=TL.scenes[2], l=t-s.start, C=cueT("s3"); const c2=C[1].start-s.start;
+   hG.setAttribute("opacity",eo(p(l,0.4,0.4))); hQ.setAttribute("opacity",eo(p(l,1.2,0.4)));
+   vis($("whG"),eo(p(l,0.5,0.45)),(1-eo(p(l,0.5,0.45)))*14);
+   vis($("whQ"),eo(p(l,1.3,0.45)),(1-eo(p(l,1.3,0.45)))*14);
+   vis($("stockBar"),eo(p(l,2.2,0.4)));
+   const sb=[...$("sbar").children]; const k=eio(p(l,2.4,1.2)); sb.forEach(b=>b.style.width=(b.dataset.w*k)+"%");
+   $("stockN").textContent=Math.round(596*k)+" uds";
+   s3routes.forEach(([path,L,h],i)=>{const st=c2+(h==="gye"?0.1:1.2)+(i%5)*0.12; path.setAttribute("stroke-dashoffset",L*(1-eio(p(l,st,0.8))))});
+   s3dots.forEach(([g,h],i)=>g.setAttribute("opacity",h==="x"?eo(p(l,c2+2.6,0.4)):eo(p(l,0.8+i*0.08,0.4))));
+   lg.setAttribute("opacity",eo(p(l,c2+2.8,0.4)));
+   vis($("save"),eo(p(l,c2+1.6,0.5)),(1-eo(p(l,c2+1.6,0.5)))*16);
+  }
+  /* ===== S4 ===== */
+  {const s=TL.scenes[3], l=t-s.start, C=cueT("s4"); const c2=C[1].start-s.start;
+   const a=eio(p(l,0.4,1.0)), b=eio(p(l,1.6,1.4));
+   $("b1").style.width=(68*a)+"%"; $("b1l").textContent=Math.round(68*a)+"%"; $("b1l").style.right=(-150)+"px";
+   $("b2").style.width=(68*a+13*b)+"%"; $("b2l").textContent=Math.round(68*a+13*b)+"%";
+   $("b1l").style.left=`calc(${68*a}% + 18px)`; $("b2l").style.left=`calc(${68*a+13*b}% + 18px)`;
+   const pk=eo(p(l,2.6,0.8)); vis($("ppN"),pk,(1-pk)*16); $("ppN").textContent="+"+Math.round(13*pk)+" pp";
+   $("ppN").parentElement.children[1].style.opacity=pk;
+   vis($("formula"),eo(p(l,3.4,0.5)));
+   dotEls.forEach((d,i)=>{ if(i<68){const o=p(l,0.4+i*0.012,0.2); d.style.background=o>0.5?"#7C7F82":"#FFFDF9"; d.style.borderColor=o>0.5?"#7C7F82":"#D8D1C4"}
+     else if(i<81){const o=p(l,1.8+(i-68)*0.1,0.2); d.style.background=o>0.5?"#0F6B4A":"#FFFDF9"; d.style.borderColor=o>0.5?"#0F6B4A":"#D8D1C4"}});
+   const tp=eo(p(l,c2-0.3,0.5)); vis($("transp"),tp,(1-tp)*12);
+  }
+  /* ===== S5 ===== */
+  {const s=TL.scenes[4], l=t-s.start;
+   vis($("s5m"),eo(p(l,0.1,0.5)),(1-eo(p(l,0.1,0.5)))*14);
+   vis($("s5t"),eo(p(l,0.3,0.6)),(1-eo(p(l,0.3,0.6)))*18);
+   vis($("s5s"),eo(p(l,1.0,0.6)),(1-eo(p(l,1.0,0.6)))*14);
+   vis($("s5b"),eo(p(l,1.6,0.6)));
+  }
+};
+window.seek(0);
+</script>
+</body>
+</html>
