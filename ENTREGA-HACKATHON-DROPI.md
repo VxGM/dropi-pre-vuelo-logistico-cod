@@ -60,10 +60,13 @@ Hoy lo descubro orden por orden, cuando ya pagué el flete. Llega lo detecta ant
 
 ### Pregunta 3 — Innovación y creatividad (20%)
 ```text
-La mayoría de soluciones en e-commerce reaccionan tarde (cuando la devolución o novedad ya ocurrió). Llega innova aplicando su Pre-Vuelo Logístico COD como ingeniería logística preventiva ANTES del primer clic en pauta:
-1. Convierte el MCP de Dropi en un radar de "Bodega Dual" que descubre automáticamente proveedores del mismo producto en Costa (Guayaquil) y Sierra (Quito) para reducir días de tránsito y evitar el rechazo en puerta.
-2. Cruza en vivo cotizaciones `cash_on_delivery=true` vs `false` para definir matemáticamente en qué ciudades pautar COD, qué transportadora fijar y dónde ofrecer incentivo de Prepago.
-3. Funciona desde el día cero (incluso con 0 órdenes), sin perfilar compradores ni crear bases paralelas.
+Las herramientas del ecosistema optimizan la venta: producto, pauta, costo. Llega optimiza si el pedido se entrega. Tres diferencias:
+
+1. Descubre la bodega dual: el MCP revela el mismo producto en dos regiones (117844 en Guayaquil, 91736 en Quito) y Llega lo vuelve regla de despacho. Nadie enruta por región antes de vender.
+2. Compara contra entrega y prepago por ciudad, y decide dónde fijar transportadora, dónde excluir y dónde pedir pago anticipado. El ahorro sale en dólares, no en opiniones.
+3. Sirve el día cero: no necesita historial, así que un dropshipper nuevo audita antes de gastar el primer dólar.
+
+Por eso se copia: cualquier usuario de Dropi lo corre en dos minutos con su cuenta y obtiene zonas rojas y ahorro por orden, sin integraciones.
 ```
 
 ### Pregunta 4 — Cómo usa la inteligencia artificial y el MCP (15%)
