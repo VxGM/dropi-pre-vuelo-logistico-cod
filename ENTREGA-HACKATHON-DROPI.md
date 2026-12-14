@@ -81,26 +81,34 @@ SIMULADO (declarado con transparencia): al tener 0 órdenes previas en mi cuenta
 
 ### Ejemplo de solicitud y resultado esperado (máx. 2.000 caracteres)
 ```text
-SOLICITUD DEL USUARIO:
-"Ejecuta un Pre-Vuelo Logístico COD en Dropi Ecuador para el producto 'BASTA Juego de mesa' con precio de venta de $25.00 USD. Evalúa stock y proveedores respaldo, cotiza 12 ciudades (Costa, Sierra y Amazonía) en COD y Prepago, y dime cómo segmentar pauta para maximizar entregas."
+SOLICITUD A LLEGA
+"Audita el juego de mesa BASTA en Dropi Ecuador, precio de venta $25.00 USD. Revisa stock y proveedores de respaldo, cotiza 12 ciudades de Costa, Sierra y Amazonía en contra entrega y prepago, y dime cómo segmentar la pauta para maximizar órdenes entregadas."
 
-RESULTADO ESPERADO (DATOS REALES DEL MCP DROPI ECUADOR):
-1. Bodega Dual y Stock (list_products):
-- Costa (Guayaquil): ID 117844, costo $7.00, stock 376 uds.
-- Sierra (Quito): ID 91736, costo $5.75, stock 100 uds + Backup ID 210844, costo $7.50, stock 120 uds. Stock combinado: 596 uds.
-- Hallazgo: despachar Sierra desde Quito reduce flete de $5.95 a $4.34 y costo en $1.25 (ahorro $2.86/orden + entrega local rápida).
+RESULTADO ESPERADO (datos reales del MCP de Dropi Ecuador)
 
-2. Semáforo de 12 Ciudades (quote_shipping real a $25 USD):
-- ZONA VERDE (4/4 carriers, pautar COD libre): Guayaquil ($4.34 GINTRACOM) y Quito ($4.34 GINTRACOM desde Bodega UIO).
-- ZONA AMARILLA (3/4 carriers, VELOCES no disponible; fijar GINTRACOM $5.95): Cuenca, Manta, Ambato, Santo Domingo, Machala, Esmeraldas, Loja.
-- ZONA ROJA (excluir COD o solo Prepago): Nueva Loja (solo 2/4 carriers; Servientrega y Veloces no disponibles), Tena y Puerto Quito (Servientrega COD $8.33).
+1. Producto y respaldo · list_products
+- Guayaquil 117844: costo $7.00, 376 uds.
+- Quito 91736: costo $5.75, 100 uds.
+- Respaldo Quito 210844: costo $7.50, 120 uds.
+- Stock combinado: 596 uds.
+- Bodega dual: despachar Sierra desde Quito baja el flete de $5.95 a $4.34 y el costo en $1.25. Ahorro de $2.86 por orden, con entrega local.
 
-3. Conversión COD → Prepago (cash_on_delivery=false):
-- Puerto Quito Servientrega baja $8.33 → $6.61 (-$1.72); Nueva Loja GINTRACOM baja $5.95 → $5.09 (-$0.86); Guayaquil Servientrega baja $5.40 → $3.67 (-$1.73).
+2. Semáforo de 12 ciudades · quote_shipping
+- Verde, pautar COD libre: Guayaquil ($4.34 GINTRACOM) y Quito ($4.34 desde la bodega local).
+- Amarilla, COD con transportadora fija: Cuenca, Manta, Ambato, Santo Domingo, Machala, Esmeraldas y Loja. VELOCES no cubre; fijar GINTRACOM a $5.95.
+- Roja, excluir COD o pasar a prepago: Nueva Loja (2 de 4 transportadoras), Tena y Puerto Quito (COD hasta $8.33).
 
-4. Impacto modelado (supuestos explícitos):
-- Sin Pre-Vuelo: 68% entrega (68/100 órdenes).
-- Con Pre-Vuelo: 81% entrega (81/100 órdenes; +13 pp / +19.1% entregas) y ahorro logístico directo en Sierra y devoluciones evitadas.
+3. Prepago · cash_on_delivery=false
+- Puerto Quito, SERVIENTREGA: $8.33 a $6.61 (-$1.72).
+- Guayaquil, SERVIENTREGA: $5.40 a $3.67 (-$1.73).
+- Nueva Loja, GINTRACOM: $5.95 a $5.09 (-$0.86).
+
+4. Impacto proyectado, supuestos declarados
+- Sin auditoría: 68 de cada 100 órdenes entregadas.
+- Con Llega: 81 de cada 100 (+13 pp, +19.1% de entregas con el mismo presupuesto).
+
+ENTREGABLE
+Artifact con el mapa de cobertura, la matriz de 12 por 4, la comparación de bodega dual y el simulador editable.
 ```
 
 ---
