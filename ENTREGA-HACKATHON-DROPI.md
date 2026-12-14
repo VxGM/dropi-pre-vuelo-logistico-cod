@@ -51,7 +51,11 @@ Supuestos: tasas base de benchmarks COD regionales; fletes, stock y cobertura sa
 
 ### Pregunta 2 — Problema operativo real que resuelve (20%)
 ```text
-Como dropshipper en Ecuador arrancando sin historial de órdenes, el mayor riesgo al lanzar pauta es quemar presupuesto en devoluciones antes de aprender qué rutas fallan. Hoy el panel de Dropi permite ver productos y cotizar envíos uno a uno, pero no cruza stock, proveedores respaldo, cobertura real por transportadora ni diferencias COD vs Prepago entre ciudades. Con nuestro Pre-Vuelo detectamos en minutos brechas reales invisibles a simple vista: en Nueva Loja Servientrega y Veloces no tienen cobertura, en Tena y Puerto Quito el flete COD llega a $8.33 (+92% vs Guayaquil $4.34) y el mismo producto BASTA tenía bodegas separadas en Guayaquil y Quito que permiten entregas más rápidas y $2.86 más baratas en Sierra.
+Como dropshipper arrancando, mi operación es lanzar productos nuevos con pauta nacional y una sola bodega, y el patrón se repite en cada lanzamiento. En la auditoría de 12 ciudades, 3 quedan en zona roja (Nueva Loja, Tena, Puerto Quito) y 7 en amarilla porque VELOCES no cubre: eso es 1 de cada 4 órdenes donde la entrega falla.
+
+El costo: en zona roja el COD llega a $8.33 contra $4.34 en Guayaquil (+92%). Si 25 de cada 100 órdenes caen ahí y se rechaza un 40%, son ~10 devoluciones; cada una cuesta ida y vuelta (1.4× el flete, ~$11.7) → ~$117, más ~$45 de CPA perdida ($4.50 × 10). Cerca de $160 por cada 100 órdenes y campaña.
+
+Hoy lo descubro orden por orden, cuando ya pagué el flete. Llega lo detecta antes de pautar. Fletes reales del MCP; la tasa de rechazo es benchmark declarado.
 ```
 
 ### Pregunta 3 — Innovación y creatividad (20%)
