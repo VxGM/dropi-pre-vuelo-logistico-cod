@@ -40,9 +40,13 @@ Reglas cumplidas: solo herramientas de lectura, sin datos personales de comprado
 
 ### Pregunta 1 — Impacto potencial en órdenes efectivamente entregadas (35%)
 ```text
-Cifra de partida: 68% de entrega (68 de 100 órdenes/mes) en pauta abierta nacional con 1 bodega, calculada así: [75% tráfico urbano × 75% entrega + 25% periferia × 58% entrega] − 5% cancelaciones por quiebre/demora = 65.8%–68.0%.
-Cifra esperada: 81% (81 de 100 órdenes/mes), +13 puntos porcentuales (+19.1% más entregas con el mismo presupuesto de pauta).
-Cálculo y supuestos: al usar datos reales del MCP para (1) excluir zonas rojas de baja cobertura en Ads COD (sube base a 78%), (2) activar Bodega Dual Guayaquil+Quito para entregas locales rápidas (+4 pp menos enfriamiento) y (3) tener 3 proveedores con 596 uds de stock (−1% quiebre residual), se obtiene 78% + 4% − 1% = 81%. Supuestos: benchmarks COD LATAM; fletes y costos son 100% reales del MCP.
+Cifra de partida: 68 de cada 100 órdenes al mes, con pauta nacional y una sola bodega. Cálculo: [75% del tráfico en ciudades principales × 75% de entrega + 25% en periferia × 58%] − 5% de cancelaciones = 65.8%–68%.
+
+Cifra esperada: 81 de cada 100 (+13 puntos, +19.1% de entregas con el mismo presupuesto).
+
+Cómo genera más entregas: el MCP muestra dónde no hay cobertura o el flete COD se dispara, y esas zonas salen de la pauta COD (sube a 78%); la bodega dual despacha cada región desde su ciudad, con menos tránsito y menos rechazo en la puerta (+4 pp); y los 596 uds de respaldo reducen el quiebre (−1 pp). 78 + 4 − 1 = 81%.
+
+Supuestos: tasas base de benchmarks COD regionales; fletes, stock y cobertura salen reales del MCP de Dropi Ecuador.
 ```
 
 ### Pregunta 2 — Problema operativo real que resuelve (20%)
