@@ -13,19 +13,25 @@ Llega: auditoría de entregabilidad COD antes de pautar con Dropi MCP
 
 ### Descripción (máx. 2.500 caracteres)
 ```text
-Llega es un asistente de IA conectado al MCP oficial de Dropi + un Artifact interactivo que audita la entregabilidad real de un producto en Ecuador ANTES de gastar el primer dólar en pauta publicitaria. El flujo que ejecuta se llama Pre-Vuelo Logístico COD.
+Llega audita la entregabilidad real de un producto en Dropi ANTES de gastar el primer dólar en pauta, usando el MCP oficial de Dropi.
 
-¿Qué falencia resuelve?
-La mayoría de dropshippers (especialmente al arrancar o lanzar un producto nuevo) eligen un artículo mirando solo su margen teórico y lanzan pauta abierta nacional con un solo proveedor. Eso dispara devoluciones evitables por tres causas: (1) tráfico hacia zonas periféricas/amazónicas donde faltan transportadoras o el flete COD se encarece hasta +92% y el tránsito largo provoca rechazo en puerta; (2) elegir una transportadora subóptima por ruta; y (3) depender de un único proveedor expuesto a quiebres de stock o envíos interregionales lentos.
+Problema: hoy el dropshipper elige por margen teórico y pauta a todo el país con una sola bodega. Pierde en zonas sin cobertura, en el flete COD que se dispara y en envíos interregionales lentos que terminan en rechazo en la puerta.
 
-¿Cómo funciona en vivo con el MCP de Dropi Ecuador?
-Sin necesidad de tener órdenes previas ni exponer datos de compradores, el flujo ejecuta en tiempo real:
-1. Auditoría de catálogo y stock real (`list_products` con `get_stock=true`) para identificar el producto y proveedores respaldo del mismo artículo.
-2. Matriz real de cobertura y fletes en 12 ciudades de Costa, Sierra, Amazonía y periferia (`list_carriers`, `list_departments`, `search_cities`, `quote_shipping`) comparando GINTRACOM, VELOCES, SERVIENTREGA y LAARCOURIER.
-3. Detección automática de Bodega Dual: en nuestra auditoría real del juego de mesa BASTA, el MCP reveló stock en Guayaquil (ID 117844, 376 uds, $7.00) y en Quito (ID 91736, 100 uds, $5.75; respaldo ID 210844, 120 uds, $7.50). Despachar Sierra desde Quito ahorra $2.86 USD/orden ($1.25 costo + $1.61 flete) y convierte envíos nacionales en entregas locales rápidas, con 596 uds de stock combinado.
-4. Comparativa real COD vs Prepago (`cash_on_delivery=false`): detectó que en Nueva Loja solo operan 2/4 transportadoras (Servientrega y Veloces no disponibles) y en Tena/Puerto Quito el flete COD llega a $8.33, mientras que pasar esas zonas a Prepago ahorra $0.86–$1.73 en flete y elimina el rechazo en puerta.
+PASO A PASO FUNCIONAL
+1. Conecta el MCP https://mcp.dropi.co/mcp y abre el Artifact público. No se instala nada y no hace falta tener órdenes previas.
+2. Catálogo y respaldo: list_products("BASTA", get_stock=true) devuelve el producto y tres proveedores del mismo artículo: Guayaquil 117844 (376 uds, $7.00) y Quito 91736 (100 uds, $5.75) con respaldo 210844 (120 uds, $7.50). Total: 596 uds.
+3. Geografía: list_carriers, list_departments y search_cities resuelven 12 ciudades de Costa, Sierra, Amazonía y periferia.
+4. Cotización: quote_shipping por ciudad y transportadora (GINTRACOM, VELOCES, SERVIENTREGA, LAARCOURIER) en contra entrega, y otra vez con cash_on_delivery=false para medir el ahorro en prepago.
+5. Lectura del Artifact: pestaña 1, mapa con semáforo y tarifas por ciudad; pestaña 2, matriz ordenable de 12 ciudades por 4 transportadoras con selector COD/Prepago; pestaña 3, costo aterrizado de una bodega frente a bodega dual; pestaña 4, simulador con la fórmula de impacto.
+6. Decisión: las zonas verdes se pautan en COD desde la bodega local, las amarillas fijan GINTRACOM y confirman dirección, las rojas se excluyen o pasan a prepago. Costa despacha desde Guayaquil y Sierra desde Quito.
 
-El Artifact entrega un semáforo geográfico para segmentar Ads (Zona Verde COD, Amarilla con transportadora fija, Roja solo Prepago/excluir) y un simulador con fórmula explícita que proyecta pasar de 68% a 81% de órdenes entregadas (+13 pp / +19.1% más entregas con el mismo presupuesto).
+Hallazgos reales: Nueva Loja opera con 2 de 4 transportadoras; en Tena y Puerto Quito el COD llega a $8.33, un 92% más que en Guayaquil; el prepago ahorra de $0.86 a $1.73 por orden; la bodega dual ahorra $2.86 por orden en Sierra.
+
+Qué es real y qué está modelado: catálogo, stock, cobertura y fletes son 100% reales del MCP. Las tasas de entrega (68% a 81%) son un modelo con benchmarks COD declarados, porque la cuenta no tiene órdenes.
+
+Reutilizable: el mismo prompt maestro sirve para cualquier producto y país de Dropi; solo cambia el producto y el precio de venta.
+
+Reglas cumplidas: solo herramientas de lectura, sin datos personales de compradores y sin órdenes de prueba.
 ```
 
 ---
